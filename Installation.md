@@ -14,7 +14,7 @@ Unity simulator exploiting gRPC networking framework. With it we extended Unityâ
 
 ## Architecture overview
 Communication between robot simulator and robot control algorithms is implemented as a separate project. Since currently robotic community is transitioning from using ROS to using ROS2, a ROS-agnostic communication solution is required so it can be just plugged-in as a separate node inside distributed robotic system. On the other side, depending on the user use case, one can use many different simulator solutions for the robotic system simulation, either as a full-blown simulator or as a simulated part of a larger distributed system, e.g. simulation of a complex physical model
-implemented in Matlab that is a part of larger simulated world that is implemented in Unity. Exactly for those reasons [gRPC](https://grpc.io/) is used as a communication framework. It offers a simple service and message definition using Protocol Buffers and works across many different platforms that are implemented using different programming languages. Once a communication model (services, remote procedures, messages, etc.) are implemented, they can be compiled to the programming language of choice and only service callback implementation is left to be implemented on the server side. Once a communication models are established, ROS does not care whether from the other side is Unity or some other simulator. Same is true conversely - Unity does not care whether ROS, ROS2 or some other robotic backend is used. ROS backend communicates with MARUS client via gRPC as can be seen in the figure 1. On the ROS side one instantiates the gRPC adapter server that is also a ROS node which acts as a proxy. ROS adapter node can receive data from MARUS and distribute it to the corresponding ROS topics. MARUS can also subscribe to the ROS topic and receive data directly from ROS.
+implemented in Matlab that is a part of larger simulated world that is implemented in Unity. Exactly for those reasons [gRPC](https://grpc.io/) is used as a communication framework. It offers a simple service and message definition using Protocol Buffers and works across many different platforms that are implemented using different programming languages. Once a communication model (services, remote procedures, messages, etc.) are implemented, they can be compiled to the programming language of choice and only service callback implementation is left to be implemented on the server side. Once a communication models are established, ROS does not care whether from the other side is Unity or some other simulator. Same is true conversely - Unity does not care whether ROS, ROS2 or some other robotic backend is used. ROS backend communicates with MARUS client via gRPC as can be seen in the next image. On the ROS side one instantiates the gRPC adapter server that is also a ROS node which acts as a proxy. ROS adapter node can receive data from MARUS and distribute it to the corresponding ROS topics. MARUS can also subscribe to the ROS topic and receive data directly from ROS.
 ![Unity - ROS communication](https://github.com/MARUSimulator/marus-example/assets/7031963/ed64bede-9906-440b-bc5b-2f8777e822cd)
 
 gRPC offers data streaming capabilities for server requests and/or for server response. One of the most common communication patterns between ROS and a simulator is sensor data streaming. Once gRPC node is run on the ROS side, Unity opens a session for sensor streaming and can stream sensor readings using gRPC communication framework. Communication from ROS to MARUS is also possible, but it is instantiated from the MARUS. Simulator client sends a request that it wants to receive data stream from a named ROS topic. So, ROS can not initiate a communication between MARUS and ROS, but communication is bidirectional.
@@ -57,7 +57,7 @@ and the repository exists" error when trying to build submodules in the later pa
 
 * [UnityHub](https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux)
 * Unity Editor (you can do it through UnityHub) - version indicated on [marus-core](https://github.com/MARUSimulator/marus-core). At first UnityHub run you will get popup as shown in the following.
-  *  You can skip this window at this point, and install unity editor later. When you try to opet marus-example project UnityHub will recognize which editor version is project using and recommend installation for you.
+  *  You can skip this window at this point, and install Unity Editor later. When you try to opet marus-example project UnityHub will recognize which editor version is project using and recommend installation for you.
 <p align="center">
 <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="60%" height="60%" name="install_editor"/>
 </p>
@@ -82,7 +82,7 @@ The best way to install the simulator is by downloading an example Unity project
   * Under Projects tab press Open.
   * From the browser menu, select root directory of `marus-example` project. 
   * If you have no Unity Editor version installed, UnityHub should recommend version. Install recommended version of Unity Editor.
-    * **Note:** In the figure version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time.
+    * **Note:** In the Image 2 version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time.
     <p align="center">
     <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/0856f22f-1597-4b50-a0eb-22b2da53d405" alt="Editor version  recommendation" width="50%" height="50%" name="Editor version recommendation"/>
     </p>
@@ -91,7 +91,7 @@ The best way to install the simulator is by downloading an example Unity project
     </p>
   * In the next window you don't have to add any modules and can just continue to installation.
   * Click on the project and wait for Unity to open and import the project, it can take some time to import all assets.
-  * Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in figure.
+  * Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in Image 3.
   <p align="center">
   <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/11c93698-3c68-4b2f-801f-28f03985bb97" alt="Example scene you   should see in MARUS." width="50%" height="50%" name="Example scene you should see in MARUS."/>
   </p>
@@ -122,7 +122,7 @@ The best way to install the simulator is by downloading an example Unity project
      * `ros2 launch grpc_ros_adapter ros2_server_launch.py`
    * ROS1:
      * `roslaunch grpc_ros_adapter launch_server.launch`
-3. After you press play button in the `marus-example` Unity project you should see "Connected to ROS Server" in Unity Console as show in the next figure. 
+3. After you press play button in the `marus-example` Unity project you should see "Connected to ROS Server" in Unity Console as show in the Image 4. 
 <p align="center">
  <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/a3f9b6cf-cb20-49ef-a65d-b9f3f1d16dd8" alt="Connected to ROS message in Unity console" width="60%" height="60%" name="Connected to ROS message in Unity console."/>
 </p>
@@ -164,7 +164,7 @@ Now you have docker container with `marus-example` and ROS backend installed on 
     	* `ros2 launch grpc_ros_adapter ros2_server_launch.py`
     * ROS1:
       * `roslaunch grpc_ros_adapter launch_server.launch`
-* At this point if you press play button in the `marus-example` Unity project you should see message in the Unity Console as shown in the image.
+* At this point if you press play button in the `marus-example` Unity project you should see message in the Unity Console as shown in the image 4.
 
 
 # Windows installation
@@ -176,8 +176,8 @@ Now you have docker container with `marus-example` and ROS backend installed on 
 * [UnityHub](https://unity.com/download)
 * [Blender](https://www.blender.org/download/)
 * Unity Editor (you can do it through UnityHub) - version indicated on [marus-core](https://github.com/MARUSimulator/marus-core).
-  * At first UnityHub run you will get popup as shown in the figure in Ubuntu installation. You can skip this window at this point, and install unity editor later. 
-  * When you try to open `marus-example` project UnityHub will recognize which editor version is project using and recommend installation for you.  
+  * At first UnityHub run you will get window as shown in the Image 1. You can skip this window at this point, and install Unity Editor later. 
+  * When you try to open `marus-example` project, UnityHub will recognize which editor version is project using and recommend installation for you.  
 * [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). You can install any Ubuntu version. For ROS2 server it is recommended to use Ubuntu 22.04.
     * `wsl --install -d Ubuntu-22.04`
 
@@ -195,10 +195,10 @@ The best way to install the simulator is by downloading an example Unity project
   * Under Projects tab press Open.
   * From the browser menu, select root directory of `marus-example` project. 
   * If you have no Unity Editor version installed, UnityHub should recommend version. Install recommended version of Unity Editor.
-    * **Note:** In the Image 1 version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time.
+    * **Note:** In the Image 2 version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time.
   * In the next window you don't have to add any modules and can just continue to installation.
 * Click on the project and wait for Unity to open and import the project, it can take some time to import all assets.
-* Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in figure 3. 
+* Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in Image 3. 
 
 
     
@@ -244,5 +244,5 @@ For the normal installation in Windows we use WSL for running ROS server.
      * `ros2 launch grpc_ros_adapter ros2_server_launch.py`
    * ROS1:
      * `roslaunch grpc_ros_adapter launch_server.launch`
-9. After you press play button in the `marus-example` Unity project you should see "Connected to ROS Server" in Unity Console as show in the next figure.
+9. After you press play button in the `marus-example` Unity project you should see "Connected to ROS Server" in Unity Console as show in the next Image 4.
 
