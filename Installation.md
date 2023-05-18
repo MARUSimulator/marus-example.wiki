@@ -59,10 +59,7 @@ and the repository exists" error when trying to build submodules in the later pa
 * Unity Editor (you can do it through UnityHub) - version indicated on [marus-core](https://github.com/MARUSimulator/marus-core). At first UnityHub run you will get popup as shown in the following.
   *  You can skip this window at this point, and install unity editor later. When you try to opet marus-example project UnityHub will recognize which editor version is project using and recommend installation for you.
 
-<img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="60%" height="60%" name="install_editor" style={  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  width: 50%;}/>
+<img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="60%" height="60%" name="install_editor" text-align="center"/>
 
 * Blender - install with `sudo apt install blender`
 
@@ -77,7 +74,7 @@ The best way to install the simulator is by downloading an example Unity project
     * If you get "Please make sure you have the correct access rights and the repository exists" error make sure your ssh key is generated and added to GitHub.
 * When properly cloned, `marus-example` should have non-empty `marus-core` repository inside Assets folder.
 * After everything is cloned successfully, import the project in UnityHub:
-  * Open UnityHub 
+  * Open UnityHub.
   * Under Projects tab press Open.
   * From the browser menu, select root directory of `marus-example` project. 
   * If you have no Unity Editor version installed, UnityHub should recommend version. Install recommended version of Unity Editor.
@@ -151,13 +148,13 @@ Now you have docker container with `marus-example` and ROS backend installed on 
 # Windows installation
 ## **Requirements**
 
-* Make sure your ssh key is added to GitHub! 
-  * If not you will get "Please make sure you have the correct access rights and the repository exists" error when trying to build submodules in the later part of the installation. [git ssh](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) 
+* Make sure your [ssh key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)  is added to GitHub! 
+  * If not you will get "Please make sure you have the correct access rights and the repository exists" error when trying to build submodules in the later part of the installation. 
   * **Note**: when you install Ubuntu in WSL make sure you have ssh key setup there as well! 
 * [UnityHub](https://unity.com/download)
 * [Blender](https://www.blender.org/download/)
 * Unity Editor (you can do it through UnityHub) - version indicated on [marus-core](https://github.com/MARUSimulator/marus-core).
-  * At first UnityHub run you will get popup as shown in the figure ref{fig:install_editor}. You can skip this window at this point, and install unity editor later. 
+  * At first UnityHub run you will get popup as shown in the figure in Ubuntu installation. You can skip this window at this point, and install unity editor later. 
   * When you try to open `marus-example` project UnityHub will recognize which editor version is project using and recommend installation for you.  
 * [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). You can install any Ubuntu version. For ROS2 server it is recommended to use Ubuntu 22.04.
     * `wsl --install -d Ubuntu-22.04`
