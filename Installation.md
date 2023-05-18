@@ -62,7 +62,7 @@ and the repository exists" error when trying to build submodules in the later pa
 <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="60%" height="60%" name="install_editor"/>
 </p>
 <p align="center">
-Image
+Image 1: UnityHub install editor window
 </p>
 
 * Blender - install with `sudo apt install blender`
@@ -82,15 +82,27 @@ The best way to install the simulator is by downloading an example Unity project
   * Under Projects tab press Open.
   * From the browser menu, select root directory of `marus-example` project. 
   * If you have no Unity Editor version installed, UnityHub should recommend version. Install recommended version of Unity Editor.
-    * **Note:** In the figure version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time. <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/0856f22f-1597-4b50-a0eb-22b2da53d405" alt="Editor version recommendation" width="50%" height="50%" name="Editor version recommendation"/>
+    * **Note:** In the figure version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time.
+    <p align="center">
+    <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/0856f22f-1597-4b50-a0eb-22b2da53d405" alt="Editor version  recommendation" width="50%" height="50%" name="Editor version recommendation"/>
+    </p>
+    <p align="center">
+    Image 2: UnityHub recommendation of the Unity Editor version
+    </p>
   * In the next window you don't have to add any modules and can just continue to installation.
-* Click on the project and wait for Unity to open and import the project, it can take some time to import all assets.
-* Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in figure. <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/11c93698-3c68-4b2f-801f-28f03985bb97" alt="Example scene you should see in MARUS." width="50%" height="50%" name="Example scene you should see in MARUS."/>
+  * Click on the project and wait for Unity to open and import the project, it can take some time to import all assets.
+  * Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in figure.
+  <p align="center">
+  <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/11c93698-3c68-4b2f-801f-28f03985bb97" alt="Example scene you   should see in MARUS." width="50%" height="50%" name="Example scene you should see in MARUS."/>
+  </p>
+  <p align="center">
+  Image 3: Example scene in MARUS
+  <p>
 
 ### **Setup ROS backend**
 1. MARUS is compatible with ROS1 and ROS2. Recommended is ROS2 Humble ([installation](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)).
 2. Create colcon (ROS2) or catkin (ROS1) workspace (e.g. ~/ros_ws/src)
-3. Clone [grpc_ros_adapter](https://github.com/MARUSimulator/grpc_ros_adapter) in the `src` folder of workspace (e.g. ~/ros_ws/workspace/src). 
+3. Clone [grpc_ros_adapter](https://github.com/MARUSimulator/grpc_ros_adapter) in the `src` folder of workspace (e.g. ~/ros_ws/src). 
    1. `git clone https://github.com/MARUSimulator/grpc_ros_adapter.git`
    2. If using **ROS1** stay on the default branch. 
    3. If using **ROS2**, checkout to galactic branch which works well for galactic and humble. 
@@ -110,7 +122,13 @@ The best way to install the simulator is by downloading an example Unity project
      * `ros2 launch grpc_ros_adapter ros2_server_launch.py`
    * ROS1:
      * `roslaunch grpc_ros_adapter launch_server.launch`
-3. After you press play button in the `marus-example` Unity project you should see "Connected to ROS Server" in Unity Console as show in the next figure. ![Connected to ROS message in Unity console](https://github.com/MARUSimulator/marus-example/assets/7031963/a3f9b6cf-cb20-49ef-a65d-b9f3f1d16dd8)
+3. After you press play button in the `marus-example` Unity project you should see "Connected to ROS Server" in Unity Console as show in the next figure. 
+<p align="center">
+ <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/a3f9b6cf-cb20-49ef-a65d-b9f3f1d16dd8" alt="Connected to ROS message in Unity console" width="60%" height="60%" name="Connected to ROS message in Unity console."/>
+</p>
+<p align="center">
+Image 4: Connected to ROS server
+<p>
 
       
 ## Docker installation	(only for Nvidia GPU!)
@@ -177,10 +195,10 @@ The best way to install the simulator is by downloading an example Unity project
   * Under Projects tab press Open.
   * From the browser menu, select root directory of `marus-example` project. 
   * If you have no Unity Editor version installed, UnityHub should recommend version. Install recommended version of Unity Editor.
-    * **Note:** In the figure version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time. <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/0856f22f-1597-4b50-a0eb-22b2da53d405" alt="Editor version recommendation" width="50%" height="50%" name="Editor version recommendation"/>
+    * **Note:** In the Image 1 version is **2021.3.3f1**, which was the version that was used in the `marus-example` at that time.
   * In the next window you don't have to add any modules and can just continue to installation.
 * Click on the project and wait for Unity to open and import the project, it can take some time to import all assets.
-* Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in figure. <img src="https://github.com/MARUSimulator/marus-example/assets/7031963/11c93698-3c68-4b2f-801f-28f03985bb97" alt="Example scene you should see in MARUS." width="50%" height="50%" name="Example scene you should see in MARUS."/>
+* Open ExampleScene.unity from Unity (`Assets/Scenes/ExampleScene.unity`). You should see scene as in figure 3. 
 
 
     
@@ -207,7 +225,7 @@ For the normal installation in Windows we use WSL for running ROS server.
    5. At this point you should be able to run GUI applications from WSL linux distribution.
 3. Install desktop version of ROS in WSL. MARUS is compatible with ROS1 and ROS2. Recommended is ROS2 Humble ([installation](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)).
 4. Create colcon (ROS2) or catkin (ROS1) workspace (e.g. ~/ros_ws/src)
-5. Clone [grpc_ros_adapter](https://github.com/MARUSimulator/grpc_ros_adapter) in the `src` folder of workspace (e.g. ~/ros_ws/workspace/src). 
+5. Clone [grpc_ros_adapter](https://github.com/MARUSimulator/grpc_ros_adapter) in the `src` folder of workspace (e.g. ~/ros_ws/src). 
    1. `git clone https://github.com/MARUSimulator/grpc_ros_adapter.git`
    2. If using **ROS1** stay on the default branch. 
    3. If using **ROS2**, checkout to galactic branch which works well for galactic and humble. 
