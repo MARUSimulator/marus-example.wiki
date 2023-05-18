@@ -59,7 +59,10 @@ and the repository exists" error when trying to build submodules in the later pa
 * Unity Editor (you can do it through UnityHub) - version indicated on [marus-core](https://github.com/MARUSimulator/marus-core). At first UnityHub run you will get popup as shown in the following.
   *  You can skip this window at this point, and install unity editor later. When you try to opet marus-example project UnityHub will recognize which editor version is project using and recommend installation for you.
 
-<img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="50%" height="50%" name="install_editor"/>
+<img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="60%" height="60%" name="install_editor" style={  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;}/>
 
 * Blender - install with `sudo apt install blender`
 
