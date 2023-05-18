@@ -52,8 +52,8 @@ There are two possibilities for the installation of MARUS in Linux OS: "Normal i
 
 ### **Requirements**
 * Make sure you have git-lfs installed on your system `sudo apt install git-lfs` 
-* Make sure your ssh key is added to GitHub! If not you will get "Please make sure you have the correct access rights
-and the repository exists" error when trying to build submodules in the later part of the installation [github ssh](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+* Make sure your [ssh key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) is added to GitHub! If not you will get "Please make sure you have the correct access rights
+and the repository exists" error when trying to build submodules in the later part of the installation 
 
 * [UnityHub](https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux)
 * Unity Editor (you can do it through UnityHub) - version indicated on [marus-core](https://github.com/MARUSimulator/marus-core). At first UnityHub run you will get popup as shown in the following.
