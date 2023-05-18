@@ -58,8 +58,12 @@ and the repository exists" error when trying to build submodules in the later pa
 * [UnityHub](https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux)
 * Unity Editor (you can do it through UnityHub) - version indicated on [marus-core](https://github.com/MARUSimulator/marus-core). At first UnityHub run you will get popup as shown in the following.
   *  You can skip this window at this point, and install unity editor later. When you try to opet marus-example project UnityHub will recognize which editor version is project using and recommend installation for you.
-
-<img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="60%" height="60%" name="install_editor" text-align="center"/>
+<p align="center">
+<img src="https://github.com/MARUSimulator/marus-example/assets/7031963/9c8db821-d1a2-45df-be6e-af2bc667bc1a" alt="install_editor" width="60%" height="60%" name="install_editor"/>
+</p>
+<p align="center">
+Image
+</p>
 
 * Blender - install with `sudo apt install blender`
 
@@ -223,3 +227,4 @@ For the normal installation in Windows we use WSL for running ROS server.
    * ROS1:
      * `roslaunch grpc_ros_adapter launch_server.launch`
 9. After you press play button in the `marus-example` Unity project you should see "Connected to ROS Server" in Unity Console as show in the next figure.
+
