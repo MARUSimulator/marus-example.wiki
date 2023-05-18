@@ -46,7 +46,7 @@ Future work will be oriented to the extension of sensors, actuators and tools fo
 
 # Linux installation
 
-There are two possibilities for the installation of MARUS in Linux OS. One is "Normal installation" and "Docker installation". It is suggested to try setting up "Docker installation" for testing or tutorial following, because it is quicker and easier to setup. 
+There are two possibilities for the installation of MARUS in Linux OS: "Normal installation" and "Docker installation". It is suggested to try setting up "Docker installation" for testing because it is quicker and easier to setup. 
 
 ## Normal installation
 
