@@ -32,6 +32,13 @@ The script parameters are explained in the following paragraph.
 
 8. Dataset can be separated into train, validation and test subsets. Relations between these three subsets can be set using Train Size, Val Size and Test Size sliders. If you wish to have just the train and validation subsets, that can be accomplished by unchecking Generate test subset checkbox. 
 
+<p align="center">
+ <img src="https://github.com/MARUSimulator/marus-example/assets/45695445/e1ab056c-db24-4245-bcda-1a6066590b09" alt="objectAnnotator">
+</p>
+<p align ="center">
+Image 1: Camera Object Detection Saver script setup
+</p>
+
 
 # Data collection
 Now that you've added all the objects you want to detect inside the annotation script, you are almost ready to start collecting the dataset. Don't forget to add the boat object with one camera and a simple WASD controller to the scene. Now you can hit the Play button and start driving around your scene. Make sure to check the Enable option on the CameraObjectDetectionSaver component to start creating data. 
