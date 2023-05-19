@@ -1,4 +1,4 @@
-# Scene creation
+# Creating a Scene
 
 Virtual world creation in Unity starts with creating a **Scene**. Scene can be created in Unity by Right click -> Create -> Scene in the Project Folder. Scene is a container for objects that are present in Unity project overview can be seen on Image 1 and consists of the following:
 
@@ -6,7 +6,7 @@ Virtual world creation in Unity starts with creating a **Scene**. Scene can be c
 * Project folder - OS directory of the project in tree view
 * Project files - file content of the Project folder
 * Inspector - list of components and component data on selected object
-* Object component - Script (behaviour) that is set on the game object
+* Object component - Script (behaviour) that is set on the GameObject
 
 Object put in the scene is called **GameObject**. GameObject consists of components (behaviours) from which object is composed. There is one default component which every GameObject must have called **Transform**. This component locates object in the 3D world, gives it orientation and scale.
 
@@ -95,12 +95,12 @@ Image 4: Adding currents to MARUS.
 ## Free assets
 
 
-# Adding a vehicle
+# Creating a vehicle
 
 After a water body has been generated, it is time to generate a first vehicle -  Autonomous Surface Vehicle (ASV). 
 
-## Adding a vehicle game object
-1. First add empty game object to the scene and call it **marus_boat**. Set tag of this object to Vehicle. This can be done by clicking on the _marus_boat_ in hierarchy and setting Tag to _Vehicle_ in Inspector as shown if Image 5. If Vehicle tag doesn't exist it can be created using _Add Tag_ option.
+## Adding a vehicle GameObject
+1. First add empty GameObject to the scene and call it **marus_boat**. Set tag of this object to Vehicle. This can be done by clicking on the _marus_boat_ in hierarchy and setting Tag to _Vehicle_ in Inspector as shown if Image 5. If Vehicle tag doesn't exist it can be created using _Add Tag_ option.
 
 <p align="center">
 <img src="https://github.com/MARUSimulator/marus-example/assets/45695445/ad880e98-509d-4c72-a918-50e4f84d24a5" alt="VehicleTag">
@@ -118,12 +118,12 @@ Image 5: Adding vehicle tag.
 ### Free alternatives
 
 ## Adding thrusters and sensors
-1. Right Click on the _marus_boat_ game object and select Create Empty to create child
+1. Right Click on the _marus_boat_ GameObject and select Create Empty to create child
 object. Create one named **sensors** and another one named **thrusters**.
 
-2. Similar as before, Right Click to the sensors game object and create new object named **IMU**. Add component to it called 'Imu Sensor ROS' by pressing on Add Component button in inspector view. This component will automatically add the 'Imu Sensor' script as well as 'Tf Streamer ROS' script. Now, you can modify different sensor parameter such as sample frequency of the sensor and noise. Under _Address_ field, write the name of the topic on which you want to send the sensor reading to. Using the same principle you can add other sensors such as camera, LiDAR and GPS.
+2. Similar as before, Right Click to the sensors GameObject and create new object named **IMU**. Add component to it called _Imu Sensor ROS_ by pressing on Add Component button in inspector view. This component will automatically add the _Imu Sensor_ script as well as _Tf Streamer ROS_ script. Now, you can modify different sensor parameter such as sample frequency of the sensor and noise. Under _Address_ field, write the name of the topic on which you want to send the sensor reading to. Using the same principle you can add other sensors such as camera, LiDAR and GPS.
     
-3.Now,  Right Click to the _thrusters_ GameObject add new GameObject called _T1_. Make sure that _thrusters_ GameObject has all zeros under Position and Rotation fields in _Transform_ component, and all ones in the Scale field. Right Click to the _T1_ and add a _Pwm Thruster_ script and leave the voltage to 16V
+3. Now, Right Click to the _thrusters_ GameObject and add new GameObject called _T1_. Make sure that _thrusters_ GameObject has all zeros under Position and Rotation fields in _Transform_ component, and all ones in the Scale field. Right Click to the _T1_ and add a _Pwm Thruster_ script and leave the voltage to 16V
 
 4. Set the position of the thruster to: 
     
@@ -135,7 +135,7 @@ object. Create one named **sensors** and another one named **thrusters**.
     
     * Position: [-0.6, 0.2, 0]
     
-6. Now, on the _thrusters_ object add the 'Thruster Controller' script. Under Thrusters field, add the _T1_ and _T2_ thrusters, as shown in Image 6. This controller receives the commands from ROS and distributes the PWM out to the individual thrusters, so the order does matter! 
+6. Now, on the _thrusters_ object add the **Thruster Controller** script. Under Thrusters field, add the _T1_ and _T2_ thrusters, as shown in Image 6. This controller receives the commands from ROS and distributes the PWM out to the individual thrusters, so the order does matter! 
 <p align="center">
 <img src="https://github.com/MARUSimulator/marus-example/assets/45695445/21bd12b5-0720-441f-a6c8-52bba29aac08" alt="VehicleTag">
 </p>
@@ -143,7 +143,39 @@ object. Create one named **sensors** and another one named **thrusters**.
 Image 6: Thruster Controller script.
 </p>
 
-7. To the _marus_boat_ game object add 'AUV Ros Controller' script. Also, set _Thruster Controller_ field to _thrusters_ object. This can be done by taking _thrusters_ from unity hierarchy and dragging it to the field in the inspector. 
+7. To the _marus_boat_ GameObject add **AUV Ros Controller** script. Also, set _Thruster Controller_ field to _thrusters_ object. This can be done by taking _thrusters_ from unity hierarchy and dragging it to the field in the inspector. 
 
+## Controlling the vehicle
 
+### Controlling from Unity
+
+In this task you will try to move simulated vessel using simple keyboard controller. This functionality can be enabled using ASV Primitive Controller script. By adding this script to GameObject you will be able to control object using WASD key input. 
+1. Open premade scene located at Assets/Scenes/ExampleSceneCrest. This script has _marus_boat_ inluded.
+2. Add _ASV Primitive Controller_ script to the _marus_boat_ object. In the_ marus_boat_ Inspector view, click on the AddComponent button and find the _ASV Primitive Controller_ script. Once the controller is added you will be able to change Linear and Rotational speed using two parameters called _Lin Speed_ and _Rot Speed_. 
+3. To start controlling the vessel, run the simulation using play button. Then by pressing C key on your keyboard you will select your agent as the one to be controlled. This will be visible in the console as the message "Selected agent: ..."
+4. You will now be able to move the object using the WASD keys.
+
+### Controlling from ROS
+In this task you will control a vehicle in MARUS simulator from ROS backend. Idea is to have a vessel in the simulator with the three thrusters added to it. This prefab was previously created for you and it is located in the /Assets/Models/marus_boat. Explanation on how to place thrusters on the vehicle can be found in sections before. Goal of this is to simply publish a control signal for thrusters on ROS side and get the vessel moving in simulator. 
+1. Drag-and-drop prefab of the vessel into the scene (Assets/Models/marus_boat). This prefab already has buoyancy enabled, multiple sensors and thrusters added. If you already have _marus_boat_ in your scene you can skip this step and use that object instead.
+2. Add _AUV ROS Controller_ component to the marus_boat object. This can be done by clicking on the marus_boat in the Hierarchy and pressing Add Component in inspector. Set Thrusters Contoller field by taking the _thrusters_ game object and dragging it to the _Thrusters Contoller_ field in the inspector.
+3. Start ROS server. Source your colcon(ROS2) or catkin(ROS1) workspace that has **grpc_ros_adapter** package included. Run server using following command:
+ `roslaunch grpc_ros_adapter launch_server.launch`
+4. At this point ROS server is running and you can start the simulation by pressing the play button in Unity. To confirm that everything is working correctly try listing all topics in the terminal using `rostopic list` command. You should be able to see topic _marus_boat/pwm_out_ and also all the different sensor topics which can be visualized using _Rviz_.
+5. Now by publishing message to _marus_boat/pwm_out_ topic the vessel in the simulator should move. This can be done in terminal using command: 
+    
+    
+```
+rostopic pub /marus_boat/pwm_out std_msgs/Float32MultiArray
+    "layout:
+        dim:
+           - label: ''
+           size: 0
+           stride: 0
+         data_offset: 0
+     data: [1, 1, 0]" -r 15 
+```
+            
+6. The vessel should be moving forward in this point. By republishing different values in data parameter of topic you can get different movements of the vessel.
+    
 
