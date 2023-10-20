@@ -1,1 +1,0 @@
-# Installation manual moved to [2. Installation](https://github.com/MARUSimulator/marus-example/wiki/2.-Installation)
